@@ -1,6 +1,6 @@
 # Explainable AI experiments in medical imaging
 
-This repository collects research experiments on chest X-ray (CXR) report generation, chest CT finding localization, and brain MRI classification and segmentation. It includes the experiment code, technical notes, and aggregate results. The examples use aggregate plots or synthetic method diagrams.
+This repository collects research experiments on chest X-ray (CXR) report generation, chest CT finding localization, and brain MRI classification and segmentation. It includes the experiment code, technical notes, and aggregate results. Each illustrated experiment shows a result from the saved runs: an attribution-only preview, a measured result plot, or an original training chart.
 
 The CT experiments illustrate the central result. In the five-case probe for the refined CT-CLIP spatial head, mean voxel AUROC was **0.909** while mean Dice was **0.055**, and the strongest voxel missed the lesion on all five cases. A map can rank lesion voxels highly and still give a poor lesion outline or peak location.
 
@@ -31,9 +31,25 @@ Most CXR experiments target findings from CXR-LLaVA v2 reports. The LeGrad runs 
 | [Multi-signal fusion](experiments/cxr/multi-signal-fusion) and [finding localization](experiments/cxr/finding-localization) | Combine RISE++ randomized masks, per-patch counterfactuals, SmoothGrad Grad-CAM, and attention rollout. The adapter experiment generalizes entry points across several VLMs. | The initial and revised fusion snapshots contain case maps. The standalone localization and adapter folders contain code. |
 | [Four- and five-method comparisons](experiments/cxr/method-comparisons) | Run multiple methods against the same generated finding. The five-method version adds patch–text similarity and decoder attention. Its helper can score overlap with coarse anatomical priors. | Three case folders per suite. One four-method case has empty map directories. The snapshot contains no consolidated quantitative ranking. |
 
-![Data-free schematic of each CXR attribution technique](docs/figures/cxr-attribution-examples.png)
+#### Saved attribution results
 
-![Aggregated Grad-CAM detections and LeGrad heatmap counts](docs/figures/cxr-population.png)
+The CXR previews average the color signal from the saved overlays after removing the grayscale image contribution. The LeGrad preview averages the saved attribution maps directly. The CXR display colors are scaled within each panel. The small case sets illustrate each method's output.
+
+| Attribution result | Attribution result |
+| --- | --- |
+| ![Mean report-level attention across three saved cases](docs/figures/cxr-rollout-report.png) | ![Mean cardiomegaly attention across two saved cases](docs/figures/cxr-rollout-finding.png) |
+| ![Mean color signal from the saved cardiomegaly population overlays](docs/figures/cxr-grad-cam.png) | ![Mean of 200 BiomedCLIP cardiomegaly attribution maps](docs/figures/cxr-legrad.png) |
+| ![Mean relevance color signal for the first finding in two saved cases](docs/figures/cxr-lrp.png) | ![Mean token gradient color signal for cardiomegaly](docs/figures/cxr-token-gradients.png) |
+| ![Mean decoder token-to-region color signal for cardiomegaly](docs/figures/cxr-token-region.png) | ![Mean counterfactual color signal for cardiomegaly](docs/figures/cxr-counterfactual.png) |
+| ![Mean initial four-signal attribution color signal for cardiomegaly](docs/figures/cxr-fusion-initial.png) | ![Mean revised four-signal attribution color signal for cardiomegaly](docs/figures/cxr-fusion-revised.png) |
+
+**Four-method comparison**
+
+![Four saved cardiomegaly attribution methods averaged over the same two cases](docs/figures/cxr-four-method.png)
+
+**Five-method comparison**
+
+![Five saved cardiomegaly attribution methods averaged over the same two cases](docs/figures/cxr-five-method.png)
 
 See the [methods reference](docs/cxr-xai-methods.md) and [pipeline architecture](docs/cxr-pipeline-architecture.md) for details on scoring hooks, fusion, and textual explanations.
 
@@ -90,11 +106,11 @@ The [CT-CLIP runs](experiments/ct/ct-clip-voxel-grounding) use frozen CT-CLIP fe
 | 08 | Focal BCE, peak loss, and a higher-resolution head | Validation macro voxel AUROC 0.822 and macro pointing game 0.017. Both fell relative to run 07. |
 | 09–10 | Sparse attention queries, then MaskCLIP-style text anchors | Saved scripts and partial outputs support architecture review. Consolidated final scores are unavailable. |
 
-![Five-probe mean voxel AUROC and Dice for CT-CLIP runs 04 through 06](docs/figures/ct-clip-grounding.png)
+![Axial, coronal, and sagittal projections of the mean Run 05 model output across five probes](docs/figures/ct-clip-grounding.png)
 
 The separate [report projector experiment](experiments/ct/ct-clip-report-projector) trains a projection from frozen CT-CLIP features into a language model and includes an attribution script. This snapshot supports review of training and inference code. It contains no comparable aggregate grounding evaluation. The [CT experiment notes](docs/ct-spatial-grounding-experiments.md) describe run settings and metric provenance.
 
-![Data-free diagram of the CT-CLIP report projector](docs/figures/ct-projector.png)
+![Training loss at 20 logged updates for the CT-CLIP report projector](docs/figures/ct-projector.png)
 
 ### M3D-LaMed attribution and CT report baselines
 
@@ -110,7 +126,7 @@ The [CT report baselines](experiments/ct/report-generation-baselines) include KE
 
 The [classification experiment](experiments/mri/classification-attribution) used a Swin UNETR encoder and classification head. On 55 held-out examples it recorded **0.800 accuracy, 0.871 F1 and 0.812 AUROC**. Its attribution outputs include per-case comparisons and training snapshots. The classification numbers summarize the classifier itself.
 
-![Aggregate brain MRI classifier results](docs/figures/mri-classification.png)
+![Saved training loss, validation accuracy, and validation AUROC for the brain MRI classifier](docs/figures/mri-classification.png)
 
 | [Segmentation attribution](experiments/mri/segmentation-attribution) | Mean voxel AUROC | Mean AUPRC | Pointing hits | Mean mass inside mask |
 | --- | ---: | ---: | ---: | ---: |
@@ -125,10 +141,10 @@ These are unweighted means over five BraTS cases and three target regions per ca
 
 The [training-time MRI experiment](experiments/mri/training-time-attribution) scored three tracked cases at five-epoch intervals. Mean AUPRC across nine case–region pairs rose from 0.091 to 0.777 for integrated gradients and from 0.248 to 0.753 for occlusion between epochs 0 and 50. These measurements track the same probes across training.
 
-![MRI training attribution comparison at epochs zero and fifty](docs/figures/mri-training.png)
+![Saved training Dice loss over 50 epochs for the MRI training-time attribution experiment](docs/figures/mri-training.png)
 
 ## Reproduce or extend a run
 
-Start with the [run guide](docs/running-experiments.md). The scripts have experiment-specific dependency and model requirements. Supply the authorized datasets and weights yourself and set each script's input, output, and device flags or constants before running it. The public checkout contains code, dependency recipes, aggregate results, and data-free figures. It excludes source datasets, case overlays and reports, feature caches, checkpoints, and third-party checkout files.
+Start with the [run guide](docs/running-experiments.md). The scripts have experiment-specific dependency and model requirements. Supply the authorized datasets and weights yourself and set each script's input, output, and device flags or constants before running it. The public checkout contains code, dependency recipes, aggregate results, and selected result previews. It excludes source datasets, case overlays and reports, feature caches, checkpoints, and third-party checkout files.
 
-The results above were checked against saved JSON, CSV, text reports and manifests, with means recalculated from the saved rows where indicated. The experiments were not retrained for this release.
+The results above were checked against saved JSON, CSV, text reports and manifests, with means recalculated from the saved rows where indicated. The analysis uses the saved runs.
