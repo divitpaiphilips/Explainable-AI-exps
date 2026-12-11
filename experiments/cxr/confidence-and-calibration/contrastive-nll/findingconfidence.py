@@ -1084,7 +1084,20 @@ def main():
                         help="CUDA_VISIBLE_DEVICES")
     parser.add_argument("--resume", action="store_true",
                         help="Resume from checkpoint")
+    parser.add_argument("--calibration", type=Path,
+                        help="Reuse Platt parameters from a calibration_results.json file")
     args = parser.parse_args()
+
+    platt_params = None
+    if args.calibration is not None:
+        try:
+            platt_params = json.loads(args.calibration.read_text(encoding="utf-8"))["platt_params"]
+            temperature = platt_params["temperature"]
+            bias = platt_params["bias"]
+            if not (np.isfinite(temperature) and temperature > 0 and np.isfinite(bias)):
+                raise ValueError("expected a positive finite temperature and a finite bias")
+        except (OSError, KeyError, TypeError, ValueError) as error:
+            parser.error(f"Invalid calibration file {args.calibration}: {error}")
 
     os.environ["CUDA_VISIBLE_DEVICES"] = args.gpu
     DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -1259,7 +1272,10 @@ def main():
 
     # --- Platt scaling ---
     print("\n--- Platt Scaling (Temperature-Scaled Diagnostic Probe) ---")
-    platt_params = fit_platt_scaling(all_rows)
+    if platt_params is None:
+        platt_params = fit_platt_scaling(all_rows)
+    else:
+        print(f"Using saved Platt parameters from {args.calibration}")
 
     if platt_params is not None:
         # Apply Platt scaling to all rows and rewrite the JSONL

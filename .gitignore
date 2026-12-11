@@ -17,4 +17,5 @@ __pycache__/
 *.pt
 *.pth
 *.pkl
+!/experiments/cxr/confidence-and-calibration/dbscan/dbscan_centroids.pkl
 *.zip

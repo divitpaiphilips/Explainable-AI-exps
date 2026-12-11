@@ -1,0 +1,1211 @@
+{
+  "metadata": {
+    "n_calibration_images": 1000,
+    "n_calibration_samples": 2163,
+    "n_with_gt": 1992,
+    "data_source": "MIMIC-CXR train (AP views)",
+    "model": "ECOFRI/CXR-LLAVA-v2",
+    "seed": 42,
+    "min_samples_per_finding": 15,
+    "n_bias_pairs": 8,
+    "n_compound_bias": 25,
+    "n_suppression": 59,
+    "n_negation": 14
+  },
+  "global_platt": {
+    "temperature": 3.9,
+    "bias": 1.36,
+    "log_loss": 0.669169,
+    "n_samples": 1992
+  },
+  "per_finding_platt": {
+    "atelectasis": {
+      "temperature": 2.56,
+      "bias": 0.42,
+      "log_loss": 0.682229,
+      "n_samples": 438
+    },
+    "cardiomegaly": {
+      "temperature": 0.8,
+      "bias": 0.9,
+      "log_loss": 0.619008,
+      "n_samples": 309
+    },
+    "consolidation": {
+      "temperature": 0.94,
+      "bias": 0.7,
+      "log_loss": 0.515406,
+      "n_samples": 110
+    },
+    "edema": {
+      "temperature": 2.54,
+      "bias": 1.16,
+      "log_loss": 0.669494,
+      "n_samples": 179
+    },
+    "lung opacity": {
+      "temperature": 4.98,
+      "bias": 1.52,
+      "log_loss": 0.672726,
+      "n_samples": 242
+    },
+    "pleural effusion": {
+      "temperature": 1.12,
+      "bias": -0.48,
+      "log_loss": 0.677442,
+      "n_samples": 428
+    },
+    "pneumonia": {
+      "temperature": 4.78,
+      "bias": 3.26,
+      "log_loss": 0.621864,
+      "n_samples": 116
+    },
+    "pneumothorax": {
+      "temperature": 2.78,
+      "bias": 3.64,
+      "log_loss": 0.449363,
+      "n_samples": 86
+    },
+    "support devices": {
+      "temperature": 4.8,
+      "bias": -3.04,
+      "log_loss": 0.675665,
+      "n_samples": 49
+    }
+  },
+  "ece_validation": {
+    "raw_diagnostic": {
+      "ece": 0.066285,
+      "n_samples": 1992
+    },
+    "global_platt": {
+      "ece": 0.0082,
+      "n_samples": 1992
+    },
+    "per_finding_platt": {
+      "ece": 0.014257,
+      "n_samples": 1992
+    }
+  },
+  "bias_pairs": {
+    "edema→cardiomegaly": {
+      "trigger": "edema",
+      "target": "cardiomegaly",
+      "bias_rate": 0.4357,
+      "baseline_rate": 0.2622,
+      "amplification": 1.66,
+      "excess_fp": 0.1735,
+      "p_value": 3.449561213723803e-24,
+      "significance": "***",
+      "source": "simple_pair"
+    },
+    "pleural effusion→edema": {
+      "trigger": "pleural effusion",
+      "target": "edema",
+      "bias_rate": 0.1917,
+      "baseline_rate": 0.1142,
+      "amplification": 1.68,
+      "excess_fp": 0.0775,
+      "p_value": 3.6398246101888925e-09,
+      "significance": "***",
+      "source": "simple_pair"
+    },
+    "edema→pleural effusion": {
+      "trigger": "edema",
+      "target": "pleural effusion",
+      "bias_rate": 0.3713,
+      "baseline_rate": 0.3227,
+      "amplification": 1.15,
+      "excess_fp": 0.0486,
+      "p_value": 0.00958611377784805,
+      "significance": "**",
+      "source": "simple_pair"
+    },
+    "pneumonia→consolidation": {
+      "trigger": "pneumonia",
+      "target": "consolidation",
+      "bias_rate": 0.1551,
+      "baseline_rate": 0.1071,
+      "amplification": 1.45,
+      "excess_fp": 0.048,
+      "p_value": 0.00016889472986552666,
+      "significance": "***",
+      "source": "simple_pair"
+    },
+    "lung opacity→pneumonia": {
+      "trigger": "lung opacity",
+      "target": "pneumonia",
+      "bias_rate": 0.18,
+      "baseline_rate": 0.1051,
+      "amplification": 1.71,
+      "excess_fp": 0.0749,
+      "p_value": 4.949618865133988e-10,
+      "significance": "***",
+      "source": "simple_pair"
+    },
+    "pleural effusion→atelectasis": {
+      "trigger": "pleural effusion",
+      "target": "atelectasis",
+      "bias_rate": 0.48,
+      "baseline_rate": 0.392,
+      "amplification": 1.22,
+      "excess_fp": 0.088,
+      "p_value": 5.641541568432633e-06,
+      "significance": "***",
+      "source": "simple_pair"
+    },
+    "atelectasis→pleural effusion": {
+      "trigger": "atelectasis",
+      "target": "pleural effusion",
+      "bias_rate": 0.3662,
+      "baseline_rate": 0.3207,
+      "amplification": 1.14,
+      "excess_fp": 0.0455,
+      "p_value": 0.009151094814734074,
+      "significance": "**",
+      "source": "simple_pair"
+    },
+    "edema→lung opacity": {
+      "trigger": "edema",
+      "target": "lung opacity",
+      "bias_rate": 0.2973,
+      "baseline_rate": 0.2005,
+      "amplification": 1.48,
+      "excess_fp": 0.0968,
+      "p_value": 2.3050556894895315e-09,
+      "significance": "***",
+      "source": "simple_pair"
+    }
+  },
+  "compound_bias": {
+    "cardiomegaly + edema→pleural effusion": {
+      "trigger": "cardiomegaly + edema",
+      "trigger_parts": [
+        "cardiomegaly",
+        "edema"
+      ],
+      "target": "pleural effusion",
+      "bias_rate": 0.259,
+      "max_baseline_rate": 0.2211,
+      "excess_fp": 0.0379,
+      "p_value": 6.381279313136755e-07,
+      "phase": "2-to-1"
+    },
+    "cardiomegaly + pleural effusion→edema": {
+      "trigger": "cardiomegaly + pleural effusion",
+      "trigger_parts": [
+        "cardiomegaly",
+        "pleural effusion"
+      ],
+      "target": "edema",
+      "bias_rate": 0.1311,
+      "max_baseline_rate": 0.0969,
+      "excess_fp": 0.0342,
+      "p_value": 2.9724370103329524e-10,
+      "phase": "2-to-1"
+    },
+    "edema + pleural effusion→cardiomegaly": {
+      "trigger": "edema + pleural effusion",
+      "trigger_parts": [
+        "edema",
+        "pleural effusion"
+      ],
+      "target": "cardiomegaly",
+      "bias_rate": 0.2678,
+      "max_baseline_rate": 0.2848,
+      "excess_fp": 0,
+      "p_value": 3.623010006081964e-07,
+      "phase": "2-to-1"
+    },
+    "pneumonia + consolidation→atelectasis": {
+      "trigger": "pneumonia + consolidation",
+      "trigger_parts": [
+        "pneumonia",
+        "consolidation"
+      ],
+      "target": "atelectasis",
+      "bias_rate": 0.3747,
+      "max_baseline_rate": 0.3165,
+      "excess_fp": 0.0582,
+      "p_value": 0.0002961079272077606,
+      "phase": "2-to-1"
+    },
+    "pneumonia + atelectasis→consolidation": {
+      "trigger": "pneumonia + atelectasis",
+      "trigger_parts": [
+        "pneumonia",
+        "atelectasis"
+      ],
+      "target": "consolidation",
+      "bias_rate": 0.0955,
+      "max_baseline_rate": 0.0802,
+      "excess_fp": 0.0153,
+      "p_value": 6.669034133248125e-11,
+      "phase": "2-to-1"
+    },
+    "consolidation + atelectasis→pneumonia": {
+      "trigger": "consolidation + atelectasis",
+      "trigger_parts": [
+        "consolidation",
+        "atelectasis"
+      ],
+      "target": "pneumonia",
+      "bias_rate": 0.1258,
+      "max_baseline_rate": 0.1295,
+      "excess_fp": 0,
+      "p_value": 0.02339558706678386,
+      "phase": "2-to-1"
+    },
+    "edema + lung opacity→pleural effusion": {
+      "trigger": "edema + lung opacity",
+      "trigger_parts": [
+        "edema",
+        "lung opacity"
+      ],
+      "target": "pleural effusion",
+      "bias_rate": 0.228,
+      "max_baseline_rate": 0.2378,
+      "excess_fp": 0,
+      "p_value": 3.0643198125610794e-07,
+      "phase": "2-to-1"
+    },
+    "edema + lung opacity→cardiomegaly": {
+      "trigger": "edema + lung opacity",
+      "trigger_parts": [
+        "edema",
+        "lung opacity"
+      ],
+      "target": "cardiomegaly",
+      "bias_rate": 0.2345,
+      "max_baseline_rate": 0.3712,
+      "excess_fp": 0,
+      "p_value": 0.00684077992322155,
+      "phase": "2-to-1"
+    },
+    "cardiomegaly + lung opacity→edema": {
+      "trigger": "cardiomegaly + lung opacity",
+      "trigger_parts": [
+        "cardiomegaly",
+        "lung opacity"
+      ],
+      "target": "edema",
+      "bias_rate": 0.1306,
+      "max_baseline_rate": 0.0899,
+      "excess_fp": 0.0407,
+      "p_value": 8.679252096513114e-11,
+      "phase": "2-to-1"
+    },
+    "cardiomegaly + lung opacity→pleural effusion": {
+      "trigger": "cardiomegaly + lung opacity",
+      "trigger_parts": [
+        "cardiomegaly",
+        "lung opacity"
+      ],
+      "target": "pleural effusion",
+      "bias_rate": 0.2597,
+      "max_baseline_rate": 0.2199,
+      "excess_fp": 0.0398,
+      "p_value": 1.7393972954430306e-12,
+      "phase": "2-to-1"
+    },
+    "support devices + edema→cardiomegaly": {
+      "trigger": "support devices + edema",
+      "trigger_parts": [
+        "support devices",
+        "edema"
+      ],
+      "target": "cardiomegaly",
+      "bias_rate": 0.2457,
+      "max_baseline_rate": 0.317,
+      "excess_fp": 0,
+      "p_value": 0.0017928777596626718,
+      "phase": "2-to-1"
+    },
+    "support devices + edema→pleural effusion": {
+      "trigger": "support devices + edema",
+      "trigger_parts": [
+        "support devices",
+        "edema"
+      ],
+      "target": "pleural effusion",
+      "bias_rate": 0.2362,
+      "max_baseline_rate": 0.2179,
+      "excess_fp": 0.0183,
+      "p_value": 0.000721666491970819,
+      "phase": "2-to-1"
+    },
+    "support devices + cardiomegaly→pleural effusion": {
+      "trigger": "support devices + cardiomegaly",
+      "trigger_parts": [
+        "support devices",
+        "cardiomegaly"
+      ],
+      "target": "pleural effusion",
+      "bias_rate": 0.258,
+      "max_baseline_rate": 0.2248,
+      "excess_fp": 0.0332,
+      "p_value": 1.2512095753578419e-06,
+      "phase": "2-to-1"
+    },
+    "support devices + atelectasis→pleural effusion": {
+      "trigger": "support devices + atelectasis",
+      "trigger_parts": [
+        "support devices",
+        "atelectasis"
+      ],
+      "target": "pleural effusion",
+      "bias_rate": 0.2543,
+      "max_baseline_rate": 0.2384,
+      "excess_fp": 0.0159,
+      "p_value": 2.0276216068542588e-10,
+      "phase": "2-to-1"
+    },
+    "cardiomegaly + edema + pleural effusion→lung opacity": {
+      "trigger": "cardiomegaly + edema + pleural effusion",
+      "trigger_parts": [
+        "cardiomegaly",
+        "edema",
+        "pleural effusion"
+      ],
+      "target": "lung opacity",
+      "bias_rate": 0.2338,
+      "max_baseline_rate": 0,
+      "excess_fp": 0.2338,
+      "p_value": 3.883954711402302e-06,
+      "phase": "3-to-1"
+    },
+    "cardiomegaly + edema + pleural effusion→consolidation": {
+      "trigger": "cardiomegaly + edema + pleural effusion",
+      "trigger_parts": [
+        "cardiomegaly",
+        "edema",
+        "pleural effusion"
+      ],
+      "target": "consolidation",
+      "bias_rate": 0.1077,
+      "max_baseline_rate": 0,
+      "excess_fp": 0.1077,
+      "p_value": 5.993042379249976e-11,
+      "phase": "3-to-1"
+    },
+    "cardiomegaly + edema + pleural effusion→atelectasis": {
+      "trigger": "cardiomegaly + edema + pleural effusion",
+      "trigger_parts": [
+        "cardiomegaly",
+        "edema",
+        "pleural effusion"
+      ],
+      "target": "atelectasis",
+      "bias_rate": 0.3618,
+      "max_baseline_rate": 0,
+      "excess_fp": 0.3618,
+      "p_value": 2.8068397563890913e-05,
+      "phase": "3-to-1"
+    },
+    "pneumonia + consolidation + atelectasis→pleural effusion": {
+      "trigger": "pneumonia + consolidation + atelectasis",
+      "trigger_parts": [
+        "pneumonia",
+        "consolidation",
+        "atelectasis"
+      ],
+      "target": "pleural effusion",
+      "bias_rate": 0.2674,
+      "max_baseline_rate": 0,
+      "excess_fp": 0.2674,
+      "p_value": 5.9177857969549535e-06,
+      "phase": "3-to-1"
+    },
+    "pneumonia + consolidation + atelectasis→lung opacity": {
+      "trigger": "pneumonia + consolidation + atelectasis",
+      "trigger_parts": [
+        "pneumonia",
+        "consolidation",
+        "atelectasis"
+      ],
+      "target": "lung opacity",
+      "bias_rate": 0.2366,
+      "max_baseline_rate": 0,
+      "excess_fp": 0.2366,
+      "p_value": 0.0013767370930777264,
+      "phase": "3-to-1"
+    },
+    "support devices + edema + cardiomegaly→pleural effusion": {
+      "trigger": "support devices + edema + cardiomegaly",
+      "trigger_parts": [
+        "support devices",
+        "edema",
+        "cardiomegaly"
+      ],
+      "target": "pleural effusion",
+      "bias_rate": 0.2725,
+      "max_baseline_rate": 0,
+      "excess_fp": 0.2725,
+      "p_value": 6.548351801590541e-06,
+      "phase": "3-to-1"
+    },
+    "chain:cardiomegaly → edema → pleural effusion": {
+      "trigger": "cardiomegaly",
+      "chain": "cardiomegaly → edema → pleural effusion",
+      "chain_parts": [
+        "cardiomegaly",
+        "edema",
+        "pleural effusion"
+      ],
+      "target": "pleural effusion",
+      "amplification": 1.0,
+      "end_to_end_rate": 0,
+      "p_value": 0.00025534034879763076,
+      "phase": "chain"
+    },
+    "chain:cardiomegaly → pleural effusion → edema": {
+      "trigger": "cardiomegaly",
+      "chain": "cardiomegaly → pleural effusion → edema",
+      "chain_parts": [
+        "cardiomegaly",
+        "pleural effusion",
+        "edema"
+      ],
+      "target": "edema",
+      "amplification": 1.0,
+      "end_to_end_rate": 0,
+      "p_value": 0.00025534034879763076,
+      "phase": "chain"
+    },
+    "chain:lung opacity → edema → pleural effusion": {
+      "trigger": "lung opacity",
+      "chain": "lung opacity → edema → pleural effusion",
+      "chain_parts": [
+        "lung opacity",
+        "edema",
+        "pleural effusion"
+      ],
+      "target": "pleural effusion",
+      "amplification": 1.0,
+      "end_to_end_rate": 0,
+      "p_value": 0.018334572329575582,
+      "phase": "chain"
+    },
+    "chain:lung opacity → pneumonia → consolidation": {
+      "trigger": "lung opacity",
+      "chain": "lung opacity → pneumonia → consolidation",
+      "chain_parts": [
+        "lung opacity",
+        "pneumonia",
+        "consolidation"
+      ],
+      "target": "consolidation",
+      "amplification": 1.0,
+      "end_to_end_rate": 0,
+      "p_value": 2.7997579164429995e-08,
+      "phase": "chain"
+    },
+    "chain:pleural effusion → edema → cardiomegaly": {
+      "trigger": "pleural effusion",
+      "chain": "pleural effusion → edema → cardiomegaly",
+      "chain_parts": [
+        "pleural effusion",
+        "edema",
+        "cardiomegaly"
+      ],
+      "target": "cardiomegaly",
+      "amplification": 1.0,
+      "end_to_end_rate": 0,
+      "p_value": 0.0002882258176020577,
+      "phase": "chain"
+    }
+  },
+  "suppression": {
+    "cardiomegaly→lung lesion": {
+      "suppressor": "cardiomegaly",
+      "suppressed": "lung lesion",
+      "tpr_alone": 0.0526,
+      "tpr_with_suppressor": 0.0276,
+      "tpr_drop": 0.025,
+      "suppression_ratio": 0.4755,
+      "severity": "moderate",
+      "p_value": 0.009659740037174201
+    },
+    "edema→lung lesion": {
+      "suppressor": "edema",
+      "suppressed": "lung lesion",
+      "tpr_alone": 0.0537,
+      "tpr_with_suppressor": 0.0287,
+      "tpr_drop": 0.025,
+      "suppression_ratio": 0.4657,
+      "severity": "moderate",
+      "p_value": 0.009802147993596938
+    },
+    "support devices→lung lesion": {
+      "suppressor": "support devices",
+      "suppressed": "lung lesion",
+      "tpr_alone": 0.0563,
+      "tpr_with_suppressor": 0.0301,
+      "tpr_drop": 0.0262,
+      "suppression_ratio": 0.4653,
+      "severity": "moderate",
+      "p_value": 0.008561221726748312
+    },
+    "lung opacity→support devices": {
+      "suppressor": "lung opacity",
+      "suppressed": "support devices",
+      "tpr_alone": 0.1134,
+      "tpr_with_suppressor": 0.0621,
+      "tpr_drop": 0.0513,
+      "suppression_ratio": 0.4522,
+      "severity": "moderate",
+      "p_value": 1.1737698960865555e-09
+    },
+    "enlarged cardiomediastinum→consolidation": {
+      "suppressor": "enlarged cardiomediastinum",
+      "suppressed": "consolidation",
+      "tpr_alone": 0.1667,
+      "tpr_with_suppressor": 0.1,
+      "tpr_drop": 0.0667,
+      "suppression_ratio": 0.4002,
+      "severity": "moderate",
+      "p_value": 0.007749010551914206
+    },
+    "pneumonia→lung lesion": {
+      "suppressor": "pneumonia",
+      "suppressed": "lung lesion",
+      "tpr_alone": 0.0548,
+      "tpr_with_suppressor": 0.0331,
+      "tpr_drop": 0.0217,
+      "suppression_ratio": 0.3964,
+      "severity": "moderate",
+      "p_value": 0.03927871923368291
+    },
+    "pneumothorax→support devices": {
+      "suppressor": "pneumothorax",
+      "suppressed": "support devices",
+      "tpr_alone": 0.0836,
+      "tpr_with_suppressor": 0.0506,
+      "tpr_drop": 0.033,
+      "suppression_ratio": 0.3946,
+      "severity": "moderate",
+      "p_value": 4.2907742066280034e-05
+    },
+    "atelectasis→support devices": {
+      "suppressor": "atelectasis",
+      "suppressed": "support devices",
+      "tpr_alone": 0.1086,
+      "tpr_with_suppressor": 0.0661,
+      "tpr_drop": 0.0425,
+      "suppression_ratio": 0.3913,
+      "severity": "moderate",
+      "p_value": 1.9483689054833035e-06
+    },
+    "consolidation→support devices": {
+      "suppressor": "consolidation",
+      "suppressed": "support devices",
+      "tpr_alone": 0.0888,
+      "tpr_with_suppressor": 0.0549,
+      "tpr_drop": 0.0339,
+      "suppression_ratio": 0.3821,
+      "severity": "moderate",
+      "p_value": 2.4731387646476474e-06
+    },
+    "pneumonia→support devices": {
+      "suppressor": "pneumonia",
+      "suppressed": "support devices",
+      "tpr_alone": 0.0954,
+      "tpr_with_suppressor": 0.0605,
+      "tpr_drop": 0.0348,
+      "suppression_ratio": 0.3651,
+      "severity": "moderate",
+      "p_value": 1.5736522218775254e-06
+    },
+    "lung lesion→support devices": {
+      "suppressor": "lung lesion",
+      "suppressed": "support devices",
+      "tpr_alone": 0.0806,
+      "tpr_with_suppressor": 0.0522,
+      "tpr_drop": 0.0285,
+      "suppression_ratio": 0.353,
+      "severity": "moderate",
+      "p_value": 0.0018016378593202524
+    },
+    "pleural effusion→support devices": {
+      "suppressor": "pleural effusion",
+      "suppressed": "support devices",
+      "tpr_alone": 0.0992,
+      "tpr_with_suppressor": 0.0646,
+      "tpr_drop": 0.0346,
+      "suppression_ratio": 0.3485,
+      "severity": "moderate",
+      "p_value": 1.0575772931062976e-05
+    },
+    "edema→pneumothorax": {
+      "suppressor": "edema",
+      "suppressed": "pneumothorax",
+      "tpr_alone": 0.2117,
+      "tpr_with_suppressor": 0.1501,
+      "tpr_drop": 0.0616,
+      "suppression_ratio": 0.2911,
+      "severity": "moderate",
+      "p_value": 0.0012337286711794474
+    },
+    "atelectasis→pneumonia": {
+      "suppressor": "atelectasis",
+      "suppressed": "pneumonia",
+      "tpr_alone": 0.2021,
+      "tpr_with_suppressor": 0.149,
+      "tpr_drop": 0.0532,
+      "suppression_ratio": 0.263,
+      "severity": "moderate",
+      "p_value": 5.7939214909470254e-05
+    },
+    "pneumothorax→cardiomegaly": {
+      "suppressor": "pneumothorax",
+      "suppressed": "cardiomegaly",
+      "tpr_alone": 0.5253,
+      "tpr_with_suppressor": 0.3964,
+      "tpr_drop": 0.1289,
+      "suppression_ratio": 0.2455,
+      "severity": "moderate",
+      "p_value": 4.641944317439204e-12
+    },
+    "fracture→edema": {
+      "suppressor": "fracture",
+      "suppressed": "edema",
+      "tpr_alone": 0.2582,
+      "tpr_with_suppressor": 0.2057,
+      "tpr_drop": 0.0525,
+      "suppression_ratio": 0.2034,
+      "severity": "moderate",
+      "p_value": 0.0017968560476891169
+    },
+    "cardiomegaly→pneumothorax": {
+      "suppressor": "cardiomegaly",
+      "suppressed": "pneumothorax",
+      "tpr_alone": 0.1982,
+      "tpr_with_suppressor": 0.1583,
+      "tpr_drop": 0.0399,
+      "suppression_ratio": 0.2014,
+      "severity": "moderate",
+      "p_value": 0.03432315055279382
+    },
+    "atelectasis→cardiomegaly": {
+      "suppressor": "atelectasis",
+      "suppressed": "cardiomegaly",
+      "tpr_alone": 0.5911,
+      "tpr_with_suppressor": 0.4738,
+      "tpr_drop": 0.1174,
+      "suppression_ratio": 0.1986,
+      "severity": "mild",
+      "p_value": 2.319873081154213e-12
+    },
+    "atelectasis→lung opacity": {
+      "suppressor": "atelectasis",
+      "suppressed": "lung opacity",
+      "tpr_alone": 0.3281,
+      "tpr_with_suppressor": 0.2652,
+      "tpr_drop": 0.063,
+      "suppression_ratio": 0.1919,
+      "severity": "mild",
+      "p_value": 8.263531837939521e-06
+    },
+    "pleural other→pneumonia": {
+      "suppressor": "pleural other",
+      "suppressed": "pneumonia",
+      "tpr_alone": 0.1642,
+      "tpr_with_suppressor": 0.1338,
+      "tpr_drop": 0.0304,
+      "suppression_ratio": 0.185,
+      "severity": "mild",
+      "p_value": 0.04856838110347423
+    },
+    "pleural other→edema": {
+      "suppressor": "pleural other",
+      "suppressed": "edema",
+      "tpr_alone": 0.2553,
+      "tpr_with_suppressor": 0.2104,
+      "tpr_drop": 0.0449,
+      "suppression_ratio": 0.1759,
+      "severity": "mild",
+      "p_value": 0.01771899597203952
+    },
+    "support devices→cardiomegaly": {
+      "suppressor": "support devices",
+      "suppressed": "cardiomegaly",
+      "tpr_alone": 0.5635,
+      "tpr_with_suppressor": 0.4676,
+      "tpr_drop": 0.0959,
+      "suppression_ratio": 0.1701,
+      "severity": "mild",
+      "p_value": 1.567302529100001e-10
+    },
+    "pneumothorax→edema": {
+      "suppressor": "pneumothorax",
+      "suppressed": "edema",
+      "tpr_alone": 0.2582,
+      "tpr_with_suppressor": 0.2144,
+      "tpr_drop": 0.0438,
+      "suppression_ratio": 0.1696,
+      "severity": "mild",
+      "p_value": 0.005433904474949793
+    },
+    "pneumothorax→pneumonia": {
+      "suppressor": "pneumothorax",
+      "suppressed": "pneumonia",
+      "tpr_alone": 0.1651,
+      "tpr_with_suppressor": 0.1384,
+      "tpr_drop": 0.0266,
+      "suppression_ratio": 0.1614,
+      "severity": "mild",
+      "p_value": 0.04786874625068614
+    },
+    "lung lesion→cardiomegaly": {
+      "suppressor": "lung lesion",
+      "suppressed": "cardiomegaly",
+      "tpr_alone": 0.5151,
+      "tpr_with_suppressor": 0.4354,
+      "tpr_drop": 0.0797,
+      "suppression_ratio": 0.1548,
+      "severity": "mild",
+      "p_value": 3.9765580913536726e-05
+    },
+    "lung opacity→cardiomegaly": {
+      "suppressor": "lung opacity",
+      "suppressed": "cardiomegaly",
+      "tpr_alone": 0.5658,
+      "tpr_with_suppressor": 0.4787,
+      "tpr_drop": 0.0872,
+      "suppression_ratio": 0.1541,
+      "severity": "mild",
+      "p_value": 7.676435749809728e-08
+    },
+    "consolidation→cardiomegaly": {
+      "suppressor": "consolidation",
+      "suppressed": "cardiomegaly",
+      "tpr_alone": 0.5324,
+      "tpr_with_suppressor": 0.4522,
+      "tpr_drop": 0.0801,
+      "suppression_ratio": 0.1505,
+      "severity": "mild",
+      "p_value": 6.291398252828645e-08
+    },
+    "pleural other→cardiomegaly": {
+      "suppressor": "pleural other",
+      "suppressed": "cardiomegaly",
+      "tpr_alone": 0.5107,
+      "tpr_with_suppressor": 0.4384,
+      "tpr_drop": 0.0724,
+      "suppression_ratio": 0.1417,
+      "severity": "mild",
+      "p_value": 0.0010890345396202977
+    },
+    "pneumothorax→lung opacity": {
+      "suppressor": "pneumothorax",
+      "suppressed": "lung opacity",
+      "tpr_alone": 0.2857,
+      "tpr_with_suppressor": 0.246,
+      "tpr_drop": 0.0397,
+      "suppression_ratio": 0.1389,
+      "severity": "mild",
+      "p_value": 0.004210881695618618
+    },
+    "pleural effusion→cardiomegaly": {
+      "suppressor": "pleural effusion",
+      "suppressed": "cardiomegaly",
+      "tpr_alone": 0.5548,
+      "tpr_with_suppressor": 0.4787,
+      "tpr_drop": 0.0762,
+      "suppression_ratio": 0.1373,
+      "severity": "mild",
+      "p_value": 1.061188179984537e-06
+    },
+    "pneumonia→cardiomegaly": {
+      "suppressor": "pneumonia",
+      "suppressed": "cardiomegaly",
+      "tpr_alone": 0.5322,
+      "tpr_with_suppressor": 0.4807,
+      "tpr_drop": 0.0515,
+      "suppression_ratio": 0.0967,
+      "severity": "none",
+      "p_value": 0.0004316559741275544
+    },
+    "fracture→cardiomegaly": {
+      "suppressor": "fracture",
+      "suppressed": "cardiomegaly",
+      "tpr_alone": 0.5101,
+      "tpr_with_suppressor": 0.4624,
+      "tpr_drop": 0.0478,
+      "suppression_ratio": 0.0936,
+      "severity": "none",
+      "p_value": 0.012972793725404764
+    },
+    "pneumonia→pleural effusion": {
+      "suppressor": "pneumonia",
+      "suppressed": "pleural effusion",
+      "tpr_alone": 0.5012,
+      "tpr_with_suppressor": 0.5342,
+      "tpr_drop": -0.0329,
+      "suppression_ratio": -0.0657,
+      "severity": "enhancement",
+      "p_value": 0.01981933733636914
+    },
+    "pneumothorax→pleural effusion": {
+      "suppressor": "pneumothorax",
+      "suppressed": "pleural effusion",
+      "tpr_alone": 0.5099,
+      "tpr_with_suppressor": 0.5607,
+      "tpr_drop": -0.0508,
+      "suppression_ratio": -0.0996,
+      "severity": "enhancement",
+      "p_value": 0.0014714983608830321
+    },
+    "edema→cardiomegaly": {
+      "suppressor": "edema",
+      "suppressed": "cardiomegaly",
+      "tpr_alone": 0.4675,
+      "tpr_with_suppressor": 0.5189,
+      "tpr_drop": -0.0515,
+      "suppression_ratio": -0.1101,
+      "severity": "enhancement",
+      "p_value": 0.0007858976855492189
+    },
+    "pleural other→pleural effusion": {
+      "suppressor": "pleural other",
+      "suppressed": "pleural effusion",
+      "tpr_alone": 0.5135,
+      "tpr_with_suppressor": 0.5706,
+      "tpr_drop": -0.0571,
+      "suppression_ratio": -0.1112,
+      "severity": "enhancement",
+      "p_value": 0.002666636310781393
+    },
+    "support devices→atelectasis": {
+      "suppressor": "support devices",
+      "suppressed": "atelectasis",
+      "tpr_alone": 0.4786,
+      "tpr_with_suppressor": 0.5355,
+      "tpr_drop": -0.0569,
+      "suppression_ratio": -0.1188,
+      "severity": "enhancement",
+      "p_value": 1.1624522016149581e-05
+    },
+    "cardiomegaly→pleural effusion": {
+      "suppressor": "cardiomegaly",
+      "suppressed": "pleural effusion",
+      "tpr_alone": 0.4846,
+      "tpr_with_suppressor": 0.5451,
+      "tpr_drop": -0.0604,
+      "suppression_ratio": -0.1247,
+      "severity": "enhancement",
+      "p_value": 1.5253626212477609e-05
+    },
+    "support devices→pleural effusion": {
+      "suppressor": "support devices",
+      "suppressed": "pleural effusion",
+      "tpr_alone": 0.4781,
+      "tpr_with_suppressor": 0.5413,
+      "tpr_drop": -0.0632,
+      "suppression_ratio": -0.1322,
+      "severity": "enhancement",
+      "p_value": 1.7292327334830482e-05
+    },
+    "pleural effusion→lung opacity": {
+      "suppressor": "pleural effusion",
+      "suppressed": "lung opacity",
+      "tpr_alone": 0.2542,
+      "tpr_with_suppressor": 0.2898,
+      "tpr_drop": -0.0356,
+      "suppression_ratio": -0.14,
+      "severity": "enhancement",
+      "p_value": 0.0025782967855601238
+    },
+    "edema→pneumonia": {
+      "suppressor": "edema",
+      "suppressed": "pneumonia",
+      "tpr_alone": 0.1447,
+      "tpr_with_suppressor": 0.1696,
+      "tpr_drop": -0.0248,
+      "suppression_ratio": -0.1715,
+      "severity": "enhancement",
+      "p_value": 0.02079486875586184
+    },
+    "consolidation→pleural effusion": {
+      "suppressor": "consolidation",
+      "suppressed": "pleural effusion",
+      "tpr_alone": 0.4843,
+      "tpr_with_suppressor": 0.5698,
+      "tpr_drop": -0.0855,
+      "suppression_ratio": -0.1766,
+      "severity": "enhancement",
+      "p_value": 3.404033497401027e-10
+    },
+    "lung opacity→pleural effusion": {
+      "suppressor": "lung opacity",
+      "suppressed": "pleural effusion",
+      "tpr_alone": 0.4583,
+      "tpr_with_suppressor": 0.5397,
+      "tpr_drop": -0.0814,
+      "suppression_ratio": -0.1776,
+      "severity": "enhancement",
+      "p_value": 6.966994418667807e-07
+    },
+    "edema→pleural effusion": {
+      "suppressor": "edema",
+      "suppressed": "pleural effusion",
+      "tpr_alone": 0.4658,
+      "tpr_with_suppressor": 0.5535,
+      "tpr_drop": -0.0877,
+      "suppression_ratio": -0.1882,
+      "severity": "enhancement",
+      "p_value": 5.07933112979565e-10
+    },
+    "edema→consolidation": {
+      "suppressor": "edema",
+      "suppressed": "consolidation",
+      "tpr_alone": 0.1433,
+      "tpr_with_suppressor": 0.1715,
+      "tpr_drop": -0.0282,
+      "suppression_ratio": -0.1967,
+      "severity": "enhancement",
+      "p_value": 0.04737089103266827
+    },
+    "consolidation→pneumonia": {
+      "suppressor": "consolidation",
+      "suppressed": "pneumonia",
+      "tpr_alone": 0.1457,
+      "tpr_with_suppressor": 0.175,
+      "tpr_drop": -0.0293,
+      "suppression_ratio": -0.2009,
+      "severity": "enhancement",
+      "p_value": 0.005224251705671258
+    },
+    "pneumonia→lung opacity": {
+      "suppressor": "pneumonia",
+      "suppressed": "lung opacity",
+      "tpr_alone": 0.2423,
+      "tpr_with_suppressor": 0.2939,
+      "tpr_drop": -0.0516,
+      "suppression_ratio": -0.213,
+      "severity": "enhancement",
+      "p_value": 1.4904300661888273e-05
+    },
+    "edema→lung opacity": {
+      "suppressor": "edema",
+      "suppressed": "lung opacity",
+      "tpr_alone": 0.2473,
+      "tpr_with_suppressor": 0.3002,
+      "tpr_drop": -0.0529,
+      "suppression_ratio": -0.2138,
+      "severity": "enhancement",
+      "p_value": 2.4441696969423034e-06
+    },
+    "atelectasis→pleural effusion": {
+      "suppressor": "atelectasis",
+      "suppressed": "pleural effusion",
+      "tpr_alone": 0.4382,
+      "tpr_with_suppressor": 0.5392,
+      "tpr_drop": -0.101,
+      "suppression_ratio": -0.2304,
+      "severity": "enhancement",
+      "p_value": 2.2226951209401208e-08
+    },
+    "lung lesion→consolidation": {
+      "suppressor": "lung lesion",
+      "suppressed": "consolidation",
+      "tpr_alone": 0.1523,
+      "tpr_with_suppressor": 0.1911,
+      "tpr_drop": -0.0389,
+      "suppression_ratio": -0.2553,
+      "severity": "enhancement",
+      "p_value": 0.013608100266687989
+    },
+    "pleural effusion→atelectasis": {
+      "suppressor": "pleural effusion",
+      "suppressed": "atelectasis",
+      "tpr_alone": 0.4368,
+      "tpr_with_suppressor": 0.5518,
+      "tpr_drop": -0.1151,
+      "suppression_ratio": -0.2634,
+      "severity": "enhancement",
+      "p_value": 4.770232898024182e-18
+    },
+    "cardiomegaly→support devices": {
+      "suppressor": "cardiomegaly",
+      "suppressed": "support devices",
+      "tpr_alone": 0.0649,
+      "tpr_with_suppressor": 0.0836,
+      "tpr_drop": -0.0187,
+      "suppression_ratio": -0.2878,
+      "severity": "enhancement",
+      "p_value": 0.010145911337891748
+    },
+    "support devices→consolidation": {
+      "suppressor": "support devices",
+      "suppressed": "consolidation",
+      "tpr_alone": 0.1333,
+      "tpr_with_suppressor": 0.1729,
+      "tpr_drop": -0.0396,
+      "suppression_ratio": -0.2967,
+      "severity": "enhancement",
+      "p_value": 0.008071538668492608
+    },
+    "pleural effusion→edema": {
+      "suppressor": "pleural effusion",
+      "suppressed": "edema",
+      "tpr_alone": 0.2053,
+      "tpr_with_suppressor": 0.2666,
+      "tpr_drop": -0.0613,
+      "suppression_ratio": -0.2988,
+      "severity": "enhancement",
+      "p_value": 9.295410070366408e-06
+    },
+    "pleural effusion→consolidation": {
+      "suppressor": "pleural effusion",
+      "suppressed": "consolidation",
+      "tpr_alone": 0.1298,
+      "tpr_with_suppressor": 0.1699,
+      "tpr_drop": -0.0401,
+      "suppression_ratio": -0.3087,
+      "severity": "enhancement",
+      "p_value": 0.018516237806354755
+    },
+    "support devices→pneumothorax": {
+      "suppressor": "support devices",
+      "suppressed": "pneumothorax",
+      "tpr_alone": 0.1368,
+      "tpr_with_suppressor": 0.1864,
+      "tpr_drop": -0.0495,
+      "suppression_ratio": -0.3622,
+      "severity": "enhancement",
+      "p_value": 0.03897958198447521
+    },
+    "lung opacity→pneumonia": {
+      "suppressor": "lung opacity",
+      "suppressed": "pneumonia",
+      "tpr_alone": 0.1152,
+      "tpr_with_suppressor": 0.1652,
+      "tpr_drop": -0.05,
+      "suppression_ratio": -0.4336,
+      "severity": "enhancement",
+      "p_value": 0.0033352694273043604
+    },
+    "lung opacity→consolidation": {
+      "suppressor": "lung opacity",
+      "suppressed": "consolidation",
+      "tpr_alone": 0.1162,
+      "tpr_with_suppressor": 0.1688,
+      "tpr_drop": -0.0526,
+      "suppression_ratio": -0.4529,
+      "severity": "enhancement",
+      "p_value": 0.00824550104706352
+    },
+    "cardiomegaly→edema": {
+      "suppressor": "cardiomegaly",
+      "suppressed": "edema",
+      "tpr_alone": 0.186,
+      "tpr_with_suppressor": 0.28,
+      "tpr_drop": -0.094,
+      "suppression_ratio": -0.5053,
+      "severity": "enhancement",
+      "p_value": 9.560391502227102e-13
+    }
+  },
+  "negation_fp": {
+    "enlarged cardiomediastinum": {
+      "fp_rate": 0.0034,
+      "fp_count": 2,
+      "normal_n": 582,
+      "gt_prevalence": 0.0461,
+      "fp_vs_prevalence_ratio": 0.07
+    },
+    "cardiomegaly": {
+      "fp_rate": 0.1821,
+      "fp_count": 106,
+      "normal_n": 582,
+      "gt_prevalence": 0.4785,
+      "fp_vs_prevalence_ratio": 0.38
+    },
+    "lung opacity": {
+      "fp_rate": 0.0979,
+      "fp_count": 57,
+      "normal_n": 582,
+      "gt_prevalence": 0.6367,
+      "fp_vs_prevalence_ratio": 0.15
+    },
+    "lung lesion": {
+      "fp_rate": 0.0052,
+      "fp_count": 3,
+      "normal_n": 582,
+      "gt_prevalence": 0.1661,
+      "fp_vs_prevalence_ratio": 0.03
+    },
+    "edema": {
+      "fp_rate": 0.0464,
+      "fp_count": 27,
+      "normal_n": 582,
+      "gt_prevalence": 0.4742,
+      "fp_vs_prevalence_ratio": 0.1
+    },
+    "consolidation": {
+      "fp_rate": 0.0378,
+      "fp_count": 22,
+      "normal_n": 582,
+      "gt_prevalence": 0.2957,
+      "fp_vs_prevalence_ratio": 0.13
+    },
+    "pneumonia": {
+      "fp_rate": 0.0825,
+      "fp_count": 48,
+      "normal_n": 582,
+      "gt_prevalence": 0.4863,
+      "fp_vs_prevalence_ratio": 0.17
+    },
+    "atelectasis": {
+      "fp_rate": 0.1976,
+      "fp_count": 115,
+      "normal_n": 582,
+      "gt_prevalence": 0.6467,
+      "fp_vs_prevalence_ratio": 0.31
+    },
+    "pneumothorax": {
+      "fp_rate": 0.0567,
+      "fp_count": 33,
+      "normal_n": 582,
+      "gt_prevalence": 0.1641,
+      "fp_vs_prevalence_ratio": 0.35
+    },
+    "pleural effusion": {
+      "fp_rate": 0.1048,
+      "fp_count": 61,
+      "normal_n": 582,
+      "gt_prevalence": 0.5361,
+      "fp_vs_prevalence_ratio": 0.2
+    },
+    "pleural other": {
+      "fp_rate": 0.0069,
+      "fp_count": 4,
+      "normal_n": 582,
+      "gt_prevalence": 0.0995,
+      "fp_vs_prevalence_ratio": 0.07
+    },
+    "fracture": {
+      "fp_rate": 0.0052,
+      "fp_count": 3,
+      "normal_n": 582,
+      "gt_prevalence": 0.1504,
+      "fp_vs_prevalence_ratio": 0.03
+    },
+    "support devices": {
+      "fp_rate": 0.0189,
+      "fp_count": 11,
+      "normal_n": 582,
+      "gt_prevalence": 0.5429,
+      "fp_vs_prevalence_ratio": 0.03
+    },
+    "any (≥1 false positive)": {
+      "fp_rate": 0.5086,
+      "fp_count": 296,
+      "normal_n": 582,
+      "gt_prevalence": null,
+      "fp_vs_prevalence_ratio": null
+    }
+  }
+}

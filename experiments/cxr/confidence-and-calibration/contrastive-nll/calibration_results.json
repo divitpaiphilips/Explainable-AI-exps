@@ -1,0 +1,30 @@
+{
+  "platt_params": {
+    "temperature": 1.37,
+    "bias": -0.21,
+    "log_loss": 0.673215,
+    "n_samples": 387
+  },
+  "calibration": {
+    "diagnostic_confidence": {
+      "ece": 0.072071,
+      "n_samples": 387
+    },
+    "platt_scaled_confidence": {
+      "ece": 0.037906,
+      "n_samples": 387
+    },
+    "token_probability": {
+      "ece": 0.43121,
+      "n_samples": 387
+    },
+    "calibrated_softmax": {
+      "ece": 0.403166,
+      "n_samples": 387
+    },
+    "disagreement_score": {
+      "ece": 0.140503,
+      "n_samples": 387
+    }
+  }
+}

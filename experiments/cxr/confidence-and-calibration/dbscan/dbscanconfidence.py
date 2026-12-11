@@ -1278,7 +1278,7 @@ def run_infer(args):
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     calibration_path = Path(args.calibration)
-    centroids_path = OUT_DIR / "dbscan_centroids.pkl"
+    centroids_path = args.centroids or (OUT_DIR / "dbscan_centroids.pkl")
 
     assert TEST_IMG_DIR.exists(), f"Missing {TEST_IMG_DIR}"
     assert TEST_JSONL.exists(), f"Missing {TEST_JSONL}"
@@ -1481,6 +1481,8 @@ def main():
     inf_parser.add_argument("--calibration", type=str,
                             default=str(OUT_DIR / "dbscan_calibration.json"),
                             help="Path to dbscan_calibration.json")
+    inf_parser.add_argument("--centroids", type=Path,
+                            help="Path to dbscan_centroids.pkl (defaults to the local output directory)")
 
     args = parser.parse_args()
 
