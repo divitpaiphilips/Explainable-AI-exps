@@ -1,5 +1,27 @@
 # Explainable AI for evidence-based medical reports
 
+## xAIagent4
+
+xAIagent4 is a chest X-ray review app. Upload a PNG or JPEG to generate a radiology report with CXR-LLaVA v2, then select a finding such as pleural effusion and compare the heatmaps that trace it back to the image. The app brings the report, the findings extracted from it, and the attribution results into one view. [Project files and local setup](xAIagent4/README.md)
+
+```mermaid
+flowchart TD
+    Image["Chest X-ray upload"] --> Frontend["Streamlit frontend"]
+    Frontend -->|POST /run| Agent["FastAPI agent"]
+    Agent -->|PipelineRunner| Pipeline["CXR-LLaVA v2 and finding-level XAI"]
+    Pipeline --> Results["Generated report, finding summary, and heatmaps"]
+    Results -->|Agent returns a ZIP| Review["Streamlit findings and heatmap view"]
+
+    Frontend -.->|Chat, explanations, and statistics| Support["Agent support endpoints"]
+    Support -.->|Configured chat and explanation requests| Azure["Azure OpenAI"]
+```
+
+- **Frontend.** Streamlit uploads the image, reads the results ZIP, and displays the generated report and heatmaps by finding and method. [Frontend code](xAIagent4/frontend/app.py)
+- **Agent.** FastAPI accepts the upload and invokes the pipeline through `PipelineRunner`. The runner loads the model on the first request and reuses it for later requests. The API packages the report, JSON summary, and heatmap images for the frontend. Separate endpoints serve aggregate finding statistics and Azure-backed chat and explanations. [API service](xAIagent4/agent/api_service.py) · [Pipeline runner](xAIagent4/agent/pipeline_runner.py)
+- **XAI pipeline.** CXR-LLaVA v2 generates the report and extracts findings using the CheXpert label set. For each supported finding, the pipeline evaluates counterfactual occlusion, multi-signal counterfactual fusion, ViT Grad-CAM, and vision attention rollout. An upload can also request heatmaps for findings the model did not report. [Pipeline code](xAIagent4/pipeline/fivexai.py)
+
+## Research background
+
 When a model generates a medical imaging report, can we trace each reported finding back to evidence in the image? Suppose a chest X-ray report mentions **cardiomegaly** and **pleural effusion**. For cardiomegaly, we want to examine the evidence around the cardiac silhouette. For pleural effusion, we want to see whether the model draws on the relevant pleural region, such as the costophrenic angle when that sign is visible. Each claim gets its own target and its own check.
 
 ## From a report finding back to the image

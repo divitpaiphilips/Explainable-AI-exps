@@ -1,11 +1,11 @@
 # xAIagent4
 
-A chest X-ray explainability agent that connects the CXR-LLaVA v2 attribution pipeline to a FastAPI service and a Streamlit interface. The API exposes pipeline runs, finding explanations, chat, and aggregate population statistics.
+A chest X-ray explainability agent that connects the CXR-LLaVA v2 attribution pipeline to a FastAPI service and a Streamlit interface. The API exposes pipeline runs, finding explanations, chat, and aggregate population statistics. [Architecture and request flow](../README.md#xaiagent4)
 
 | Folder | Purpose |
 | --- | --- |
 | [agent/](agent) | Agent startup, FastAPI endpoints, pipeline execution, explanations, and aggregate statistics |
-| [pipeline/](pipeline) | CXR-LLaVA v2 report generation and five finding-level attribution methods |
+| [pipeline/](pipeline) | CXR-LLaVA v2 report generation and four finding-level attribution methods |
 | [frontend/](frontend) | Streamlit interface and dependencies |
 | [workspace/auto_requirements.txt](workspace/auto_requirements.txt) | Dependency list used during agent setup |
 
