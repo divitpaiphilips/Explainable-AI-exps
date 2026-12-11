@@ -1,0 +1,20 @@
+# Local inputs, credentials and generated artifacts
+/local/
+/data/
+/outputs/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+*.log
+*.jsonl
+*.nii
+*.nii.gz
+*.npz
+*.npy
+*.pt
+*.pth
+*.pkl
+*.zip
