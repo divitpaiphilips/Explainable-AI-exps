@@ -1,0 +1,13 @@
+fastapi
+httpx
+matplotlib
+numpy
+Pillow
+pydantic
+python-dotenv
+Requests
+starlette
+streamlit
+torch
+torchvision
+transformers

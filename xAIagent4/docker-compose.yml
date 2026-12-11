@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  agent-api:
+    build: .
+    image: xai-agent:latest
+    environment:
+      - PORT=${PORT:-8081}
+      - AZURE_OPENAI_ENDPOINT=${AZURE_OPENAI_ENDPOINT}
+      - AZURE_OPENAI_API_KEY=${AZURE_OPENAI_API_KEY}
+      - AZURE_OPENAI_DEPLOYMENT=${AZURE_OPENAI_DEPLOYMENT}
+      - AZURE_OPENAI_API_VERSION=${AZURE_OPENAI_API_VERSION}
+      - NVIDIA_VISIBLE_DEVICES=2
+      - XAI_GPU=2
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ['2']
+              capabilities: [gpu]
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./workspace:/app/workspace:rw
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    image: xai-frontend:latest
+    environment:
+      - API_BASE_URL=http://agent-api:8081
+    ports:
+      - "8502:8502"
+    depends_on:
+      - agent-api

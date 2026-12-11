@@ -1,0 +1,22 @@
+#!/bin/bash
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR"
+
+# Load Azure OpenAI credentials from .env if it exists
+if [ -f "$SCRIPT_DIR/.env" ]; then
+    set -a
+    source "$SCRIPT_DIR/.env"
+    set +a
+fi
+
+ACTION="${1:-}"
+
+if [ "$ACTION" = "up" ]; then
+    echo "[xAI Agent (Azure)] Starting..."
+    PYTHONUNBUFFERED=1 python3 -u -m agent.agent
+else
+    echo "Usage: ./cxr4xai-agent up"
+    exit 1
+fi

@@ -1,0 +1,15 @@
+workspace/
+.venv/
+venv/
+env/
+build/
+dist/
+node_modules/
+__pycache__/
+.git/
+*.whl
+*.so
+*.dll
+*.dylib
+*.tar.gz
+*.zip

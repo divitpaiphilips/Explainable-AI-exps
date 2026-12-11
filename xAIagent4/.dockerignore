@@ -1,0 +1,6 @@
+.env
+.env.*
+**/__pycache__/
+**/*.pyc
+workspace/*
+!workspace/auto_requirements.txt
