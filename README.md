@@ -4,6 +4,24 @@ When a model generates a medical imaging report, can we trace each reported find
 
 ## From a report finding back to the image
 
+```mermaid
+flowchart TD
+    Image["Medical image"] --> Report["AI-generated report"]
+    Report --> Finding["Select one reported finding"]
+    Image --> Trace["Trace the finding back to the image"]
+    Finding --> Trace
+    Trace --> Map["Heatmap and region-perturbation evidence"]
+
+    Finding --> Agreement["Check whether the reported finding matches the reference"]
+    Reference["Ground-truth report"] --> Agreement
+    Map --> Grounding["Check whether the highlighted region matches the annotation"]
+    Annotation["Region annotations or masks, where available"] --> Grounding
+
+    Agreement --> Confidence["Calibrate finding confidence with Platt scaling"]
+    Agreement --> Bias["Audit co-occurrence bias across cases"]
+    Grounding --> Bias
+```
+
 1. **Identify the claim.** Generate the report, extract the findings it asserts, and compare them with the findings in the ground-truth report. Keep the generated claim as the attribution target even when the reference report disagrees. That lets us investigate unsupported mentions as well as correct detections.
 2. **Trace one finding at a time.** For *pleural effusion*, start with the finding's text, its score, or the tokens in the generated sentence, depending on the method. Trace that target back to image patches or voxels with attention, gradients, relevance propagation, or perturbation. Repeat for *cardiomegaly* on the same image and compare which regions each target highlights.
 3. **Check the proposed evidence.** The reference report provides finding labels. Region annotations and masks provide spatial evidence where available. The experiments also check what happens to the finding score when image regions are obscured. An attribution map shows where a method assigns importance. Agreement with the annotated region and sensitivity to perturbing it provide complementary evidence for grounding.
