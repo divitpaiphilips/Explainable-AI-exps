@@ -18,7 +18,7 @@ flowchart TD
 
 - **Frontend.** Streamlit uploads the image, reads the results ZIP, and displays the generated report and heatmaps by finding and method. [Frontend code](xAIagent4/frontend/app.py)
 - **Agent.** FastAPI accepts the upload and invokes the pipeline through `PipelineRunner`. The runner loads the model on the first request and reuses it for later requests. The API packages the report, JSON summary, and heatmap images for the frontend. Separate endpoints serve aggregate finding statistics and Azure-backed chat and explanations. [API service](xAIagent4/agent/api_service.py) · [Pipeline runner](xAIagent4/agent/pipeline_runner.py)
-- **XAI pipeline.** CXR-LLaVA v2 generates the report and extracts findings using the CheXpert label set. For each supported finding, the pipeline evaluates counterfactual occlusion, multi-signal counterfactual fusion, ViT Grad-CAM, and vision attention rollout. An upload can also request heatmaps for findings the model did not report. [Pipeline code](xAIagent4/pipeline/fivexai.py)
+- **XAI pipeline.** CXR-LLaVA v2 generates the report. The pipeline then extracts findings from the report using the CheXpert label set. For each supported finding, the pipeline evaluates counterfactual occlusion, multi-signal counterfactual fusion, ViT Grad-CAM, and vision attention rollout. An upload can also request heatmaps for findings the model did not report. [Pipeline code](xAIagent4/pipeline/fivexai.py)
 
 ## Research background
 
